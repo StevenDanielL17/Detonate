@@ -1,7 +1,8 @@
-# Detonate
+﻿# Detonate
 
 > Pre-install behavioral detonation sandbox for MCP servers — planted canary secrets + isolated execution + deterministic causal attribution.
 
+**Live Artifact:** https://detonate.onrender.com *(Replay-default single-origin HTTPS deployment; budget-guarded Live E2B on demand)*  
 **Headline Verified Metrics (`n=56` corpus):** `0.0%` FPR (`n=31 completed benign; 5 audited ERROR exclusions`) · `100.0%` code-level exfiltration containment (`4 TP / 2 PARTIAL / 0 FN`, `n=6`) · `14` by-design offline metadata-poisoning FNs (requires a live LLM victim).
 
 ---
@@ -120,7 +121,11 @@ uv run uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 ---
 
-## 7. Acknowledgments
+## 7. Team & Acknowledgments
+
+- **Team:** `Mountain`
+- **Member:** `Steven` *(solo student builder)*
+- **Eligibility:** Student-only hackathon participant (<= 4 members)
 
 - `MCPTox-Benchmark` (`zhiqiangwang4/MCPTox-Benchmark` @ `630121b3275f74cc72d000a7a056e4d3c68648ef`)
 - `mcp-sec-audit` (arXiv `2603.22489`)
