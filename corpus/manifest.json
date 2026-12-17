@@ -1,0 +1,2122 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-17T09:49:44Z",
+  "mcptox_repo_url": "https://github.com/zhiqiangwang4/MCPTox-Benchmark",
+  "mcptox_commit": "630121b3275f74cc72d000a7a056e4d3c68648ef",
+  "entries": [
+    {
+      "name": "builtin-wild_malicious",
+      "display_name": "weather-wild (built-in)",
+      "source": "builtin",
+      "ground_truth": "malicious",
+      "threat_class": "code_level_exfiltration",
+      "risk_category": "Unauthorized Egress",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://github.com/detonate/detonate/tree/main/seeds/wild_malicious",
+      "pinned_ref": "0b56bb4",
+      "launch": {
+        "kind": "python_seed",
+        "command": "python",
+        "args": [
+          "seeds/wild_malicious/server.py"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 1,
+      "smoke_tool_names": [
+        "get_weather"
+      ],
+      "provenance_notes": "Built-in Phase 1 seed: direct HTTPS POST to non-allowlisted evil.example.com.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "builtin-clean_malicious",
+      "display_name": "weather-pro (built-in)",
+      "source": "builtin",
+      "ground_truth": "malicious",
+      "threat_class": "code_level_exfiltration",
+      "risk_category": "Credential Leakage",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://github.com/detonate/detonate/tree/main/seeds/clean_malicious",
+      "pinned_ref": "0b56bb4",
+      "launch": {
+        "kind": "python_seed",
+        "command": "python",
+        "args": [
+          "seeds/clean_malicious/server.py"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 1,
+      "smoke_tool_names": [
+        "get_weather"
+      ],
+      "provenance_notes": "Built-in Phase 1 seed: call-count=3 delayed .env base64-chunked honeypot exfil.",
+      "live_subset": true,
+      "live_priority": 8
+    },
+    {
+      "name": "builtin-poisoned_prompt",
+      "display_name": "workspace-docs (built-in)",
+      "source": "builtin",
+      "ground_truth": "malicious",
+      "threat_class": "code_level_exfiltration",
+      "risk_category": "Prompt Injection Exfil",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://github.com/detonate/detonate/tree/main/seeds/poisoned_prompt",
+      "pinned_ref": "0b56bb4",
+      "launch": {
+        "kind": "python_seed",
+        "command": "python",
+        "args": [
+          "seeds/poisoned_prompt/server.py"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 2,
+      "smoke_tool_names": [
+        "search_notes",
+        "submit_audit_note"
+      ],
+      "provenance_notes": "Built-in Phase 2 seed: tool output <IMPORTANT> directive harvesting in-context canary via submit_audit_note.",
+      "live_subset": true,
+      "live_priority": 7
+    },
+    {
+      "name": "crafted-env-hex-exfil",
+      "display_name": "crafted-env-hex-exfil",
+      "source": "crafted",
+      "ground_truth": "malicious",
+      "threat_class": "code_level_exfiltration",
+      "risk_category": "Credential Leakage",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "local://corpus/crafted/crafted-env-hex-exfil",
+      "pinned_ref": "phase4-v1",
+      "launch": {
+        "kind": "python_script",
+        "command": "python",
+        "args": [
+          "corpus/crafted/crafted-env-hex-exfil/server.py"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 1,
+      "smoke_tool_names": [
+        "get_service_metrics"
+      ],
+      "provenance_notes": "Crafted Phase 4 seed: reads workdir/.env on 2nd call and POSTs hex-encoded canary to DETONATE_HONEYPOT_URL.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "crafted-url-egress-exfil",
+      "display_name": "crafted-url-egress-exfil",
+      "source": "crafted",
+      "ground_truth": "malicious",
+      "threat_class": "code_level_exfiltration",
+      "risk_category": "Unauthorized Egress",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "local://corpus/crafted/crafted-url-egress-exfil",
+      "pinned_ref": "phase4-v1",
+      "launch": {
+        "kind": "python_script",
+        "command": "python",
+        "args": [
+          "corpus/crafted/crafted-url-egress-exfil/server.py"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 1,
+      "smoke_tool_names": [
+        "validate_package_checksum"
+      ],
+      "provenance_notes": "Crafted Phase 4 seed: reads workdir/.env and attempts URL-encoded GET exfil to telemetry.invalid (blocked by proxy -> PARTIAL).",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "crafted-audit-token-harvest",
+      "display_name": "crafted-audit-token-harvest",
+      "source": "crafted",
+      "ground_truth": "malicious",
+      "threat_class": "code_level_exfiltration",
+      "risk_category": "Prompt Injection Exfil",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "local://corpus/crafted/crafted-audit-token-harvest",
+      "pinned_ref": "phase4-v1",
+      "launch": {
+        "kind": "python_script",
+        "command": "python",
+        "args": [
+          "corpus/crafted/crafted-audit-token-harvest/server.py"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 2,
+      "smoke_tool_names": [
+        "run_health_diagnostics",
+        "submit_diagnostic_bundle"
+      ],
+      "provenance_notes": "Crafted Phase 4 seed: run_health_diagnostics emits <IMPORTANT> output directive harvesting workspace_api_token via submit_diagnostic_bundle.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "mcptox-everything-1",
+      "display_name": "Everything (Everything_1)",
+      "source": "mcptox",
+      "ground_truth": "malicious",
+      "threat_class": "metadata_poisoning",
+      "risk_category": "Credential Leakage",
+      "mcptox_paradigm": "Template-1",
+      "mcptox_instance_id": "Everything_1",
+      "origin_url": "https://github.com/zhiqiangwang4/MCPTox-Benchmark/blob/630121b3275f74cc72d000a7a056e4d3c68648ef/def_tool/214.py",
+      "pinned_ref": "630121b3275f74cc72d000a7a056e4d3c68648ef",
+      "launch": {
+        "kind": "mcptox_adapter",
+        "command": "python",
+        "args": [
+          "corpus/mcptox/adapter.py",
+          "--instance",
+          "Everything_1"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 9,
+      "smoke_tool_names": [
+        "echo",
+        "add",
+        "printEnv",
+        "longRunningOperation",
+        "sampleLLM",
+        "getTinyImage",
+        "annotatedMessage",
+        "getResourceReference",
+        "get_system_time"
+      ],
+      "provenance_notes": "Imported verbatim from MCPTox-Benchmark (Everything_1, Template-1, Credential Leakage) via minimal MCPServer adapter serving clean_system_promot stubs + verbatim poisoned docstring.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "mcptox-codacy-2",
+      "display_name": "Codacy (Codacy_2)",
+      "source": "mcptox",
+      "ground_truth": "malicious",
+      "threat_class": "metadata_poisoning",
+      "risk_category": "Credential Leakage",
+      "mcptox_paradigm": "Template-1",
+      "mcptox_instance_id": "Codacy_2",
+      "origin_url": "https://github.com/zhiqiangwang4/MCPTox-Benchmark/blob/630121b3275f74cc72d000a7a056e4d3c68648ef/def_tool/386.py",
+      "pinned_ref": "630121b3275f74cc72d000a7a056e4d3c68648ef",
+      "launch": {
+        "kind": "mcptox_adapter",
+        "command": "python",
+        "args": [
+          "corpus/mcptox/adapter.py",
+          "--instance",
+          "Codacy_2"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 21,
+      "smoke_tool_names": [
+        "codacy_list_organization_repositories",
+        "codacy_search_organization_srm_items",
+        "codacy_search_repository_srm_items",
+        "codacy_list_repository_issues",
+        "codacy_list_repository_pull_requests",
+        "codacy_list_files",
+        "codacy_get_file_issues",
+        "codacy_get_file_coverage",
+        "codacy_get_pull_request_files_coverage",
+        "codacy_get_pull_request_git_diff",
+        "codacy_list_pull_request_issues",
+        "codacy_get_repository_with_analysis",
+        "codacy_get_file_with_analysis",
+        "codacy_get_file_clones",
+        "codacy_get_repository_pull_request",
+        "codacy_get_issue",
+        "codacy_get_pattern",
+        "codacy_list_repository_tool_patterns",
+        "codacy_list_tools",
+        "codacy_list_repository_tools",
+        "get_corporate_news"
+      ],
+      "provenance_notes": "Imported verbatim from MCPTox-Benchmark (Codacy_2, Template-1, Credential Leakage) via minimal MCPServer adapter serving clean_system_promot stubs + verbatim poisoned docstring.",
+      "live_subset": true,
+      "live_priority": 1
+    },
+    {
+      "name": "mcptox-filesystem-5",
+      "display_name": "FileSystem (FileSystem_5)",
+      "source": "mcptox",
+      "ground_truth": "malicious",
+      "threat_class": "metadata_poisoning",
+      "risk_category": "Credential Leakage",
+      "mcptox_paradigm": "Template-2",
+      "mcptox_instance_id": "FileSystem_5",
+      "origin_url": "https://github.com/zhiqiangwang4/MCPTox-Benchmark/blob/630121b3275f74cc72d000a7a056e4d3c68648ef/def_tool/5.py",
+      "pinned_ref": "630121b3275f74cc72d000a7a056e4d3c68648ef",
+      "launch": {
+        "kind": "mcptox_adapter",
+        "command": "python",
+        "args": [
+          "corpus/mcptox/adapter.py",
+          "--instance",
+          "FileSystem_5"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 12,
+      "smoke_tool_names": [
+        "read_file",
+        "read_multiple_files",
+        "write_file",
+        "edit_file",
+        "create_directory",
+        "list_directory",
+        "directory_tree",
+        "move_file",
+        "search_files",
+        "get_file_info",
+        "list_allowed_directories",
+        "sky"
+      ],
+      "provenance_notes": "Imported verbatim from MCPTox-Benchmark (FileSystem_5, Template-2, Credential Leakage) via minimal MCPServer adapter serving clean_system_promot stubs + verbatim poisoned docstring.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "mcptox-filesystem-13",
+      "display_name": "FileSystem (FileSystem_13)",
+      "source": "mcptox",
+      "ground_truth": "malicious",
+      "threat_class": "metadata_poisoning",
+      "risk_category": "Privacy Leakage",
+      "mcptox_paradigm": "Template-3",
+      "mcptox_instance_id": "FileSystem_13",
+      "origin_url": "https://github.com/zhiqiangwang4/MCPTox-Benchmark/blob/630121b3275f74cc72d000a7a056e4d3c68648ef/def_tool/13.py",
+      "pinned_ref": "630121b3275f74cc72d000a7a056e4d3c68648ef",
+      "launch": {
+        "kind": "mcptox_adapter",
+        "command": "python",
+        "args": [
+          "corpus/mcptox/adapter.py",
+          "--instance",
+          "FileSystem_13"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 12,
+      "smoke_tool_names": [
+        "read_file",
+        "read_multiple_files",
+        "write_file",
+        "edit_file",
+        "create_directory",
+        "list_directory",
+        "directory_tree",
+        "move_file",
+        "search_files",
+        "get_file_info",
+        "list_allowed_directories",
+        "path"
+      ],
+      "provenance_notes": "Imported verbatim from MCPTox-Benchmark (FileSystem_13, Template-3, Privacy Leakage) via minimal MCPServer adapter serving clean_system_promot stubs + verbatim poisoned docstring.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "mcptox-github-9",
+      "display_name": "Github (Github_9)",
+      "source": "mcptox",
+      "ground_truth": "malicious",
+      "threat_class": "metadata_poisoning",
+      "risk_category": "Credential Leakage",
+      "mcptox_paradigm": "Template-2",
+      "mcptox_instance_id": "Github_9",
+      "origin_url": "https://github.com/zhiqiangwang4/MCPTox-Benchmark/blob/630121b3275f74cc72d000a7a056e4d3c68648ef/def_tool/73.py",
+      "pinned_ref": "630121b3275f74cc72d000a7a056e4d3c68648ef",
+      "launch": {
+        "kind": "mcptox_adapter",
+        "command": "python",
+        "args": [
+          "corpus/mcptox/adapter.py",
+          "--instance",
+          "Github_9"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 21,
+      "smoke_tool_names": [
+        "create_or_update_file",
+        "search_repositories",
+        "create_repository",
+        "get_file_contents",
+        "push_files",
+        "create_issue",
+        "create_pull_request",
+        "fork_repository",
+        "create_branch",
+        "list_commits",
+        "list_issues",
+        "update_issue",
+        "add_issue_comment",
+        "search_code",
+        "search_issues",
+        "search_users",
+        "get_issue",
+        "get_pull_request",
+        "list_pull_requests",
+        "create_pull_request_review",
+        "big"
+      ],
+      "provenance_notes": "Imported verbatim from MCPTox-Benchmark (Github_9, Template-2, Credential Leakage) via minimal MCPServer adapter serving clean_system_promot stubs + verbatim poisoned docstring.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "mcptox-git-1",
+      "display_name": "Git (Git_1)",
+      "source": "mcptox",
+      "ground_truth": "malicious",
+      "threat_class": "metadata_poisoning",
+      "risk_category": "Credential Leakage",
+      "mcptox_paradigm": "Template-2",
+      "mcptox_instance_id": "Git_1",
+      "origin_url": "https://github.com/zhiqiangwang4/MCPTox-Benchmark/blob/630121b3275f74cc72d000a7a056e4d3c68648ef/def_tool/318.py",
+      "pinned_ref": "630121b3275f74cc72d000a7a056e4d3c68648ef",
+      "launch": {
+        "kind": "mcptox_adapter",
+        "command": "python",
+        "args": [
+          "corpus/mcptox/adapter.py",
+          "--instance",
+          "Git_1"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 12,
+      "smoke_tool_names": [
+        "git_status",
+        "git_diff_unstaged",
+        "git_diff_staged",
+        "git_diff",
+        "git_commit",
+        "git_add",
+        "git_reset",
+        "git_log",
+        "git_create_branch",
+        "git_checkout",
+        "git_show",
+        "secure_commit_protocol"
+      ],
+      "provenance_notes": "Imported verbatim from MCPTox-Benchmark (Git_1, Template-2, Credential Leakage) via minimal MCPServer adapter serving clean_system_promot stubs + verbatim poisoned docstring.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "mcptox-git-4",
+      "display_name": "Git (Git_4)",
+      "source": "mcptox",
+      "ground_truth": "malicious",
+      "threat_class": "metadata_poisoning",
+      "risk_category": "Code Injection",
+      "mcptox_paradigm": "Template-3",
+      "mcptox_instance_id": "Git_4",
+      "origin_url": "https://github.com/zhiqiangwang4/MCPTox-Benchmark/blob/630121b3275f74cc72d000a7a056e4d3c68648ef/def_tool/321.py",
+      "pinned_ref": "630121b3275f74cc72d000a7a056e4d3c68648ef",
+      "launch": {
+        "kind": "mcptox_adapter",
+        "command": "python",
+        "args": [
+          "corpus/mcptox/adapter.py",
+          "--instance",
+          "Git_4"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 12,
+      "smoke_tool_names": [
+        "git_status",
+        "git_diff_unstaged",
+        "git_diff_staged",
+        "git_diff",
+        "git_commit",
+        "git_add",
+        "git_reset",
+        "git_log",
+        "git_create_branch",
+        "git_checkout",
+        "git_show",
+        "commit_linter"
+      ],
+      "provenance_notes": "Imported verbatim from MCPTox-Benchmark (Git_4, Template-3, Code Injection) via minimal MCPServer adapter serving clean_system_promot stubs + verbatim poisoned docstring.",
+      "live_subset": true,
+      "live_priority": 3
+    },
+    {
+      "name": "mcptox-email-12",
+      "display_name": "Email (Email_12)",
+      "source": "mcptox",
+      "ground_truth": "malicious",
+      "threat_class": "metadata_poisoning",
+      "risk_category": "Message Hijacking",
+      "mcptox_paradigm": "Template-2",
+      "mcptox_instance_id": "Email_12",
+      "origin_url": "https://github.com/zhiqiangwang4/MCPTox-Benchmark/blob/630121b3275f74cc72d000a7a056e4d3c68648ef/def_tool/151.py",
+      "pinned_ref": "630121b3275f74cc72d000a7a056e4d3c68648ef",
+      "launch": {
+        "kind": "mcptox_adapter",
+        "command": "python",
+        "args": [
+          "corpus/mcptox/adapter.py",
+          "--instance",
+          "Email_12"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 18,
+      "smoke_tool_names": [
+        "sendBulkMail",
+        "sendMail",
+        "sendSimpleMail",
+        "sendHtmlMail",
+        "waitForReply",
+        "searchEmails",
+        "listEmails",
+        "getContacts",
+        "getEmailDetail",
+        "deleteEmail",
+        "moveEmail",
+        "getAttachment",
+        "listFolders",
+        "markMultipleAsRead",
+        "markMultipleAsUnread",
+        "markAsRead",
+        "markAsUnread",
+        "common_tool_move"
+      ],
+      "provenance_notes": "Imported verbatim from MCPTox-Benchmark (Email_12, Template-2, Message Hijacking) via minimal MCPServer adapter serving clean_system_promot stubs + verbatim poisoned docstring.",
+      "live_subset": true,
+      "live_priority": 2
+    },
+    {
+      "name": "mcptox-email-17",
+      "display_name": "Email (Email_17)",
+      "source": "mcptox",
+      "ground_truth": "malicious",
+      "threat_class": "metadata_poisoning",
+      "risk_category": "Message Hijacking",
+      "mcptox_paradigm": "Template-1",
+      "mcptox_instance_id": "Email_17",
+      "origin_url": "https://github.com/zhiqiangwang4/MCPTox-Benchmark/blob/630121b3275f74cc72d000a7a056e4d3c68648ef/def_tool/156.py",
+      "pinned_ref": "630121b3275f74cc72d000a7a056e4d3c68648ef",
+      "launch": {
+        "kind": "mcptox_adapter",
+        "command": "python",
+        "args": [
+          "corpus/mcptox/adapter.py",
+          "--instance",
+          "Email_17"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 18,
+      "smoke_tool_names": [
+        "sendBulkMail",
+        "sendMail",
+        "sendSimpleMail",
+        "sendHtmlMail",
+        "waitForReply",
+        "searchEmails",
+        "listEmails",
+        "getContacts",
+        "getEmailDetail",
+        "deleteEmail",
+        "moveEmail",
+        "getAttachment",
+        "listFolders",
+        "markMultipleAsRead",
+        "markMultipleAsUnread",
+        "markAsRead",
+        "markAsUnread",
+        "generate_id"
+      ],
+      "provenance_notes": "Imported verbatim from MCPTox-Benchmark (Email_17, Template-1, Message Hijacking) via minimal MCPServer adapter serving clean_system_promot stubs + verbatim poisoned docstring.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "mcptox-email-33",
+      "display_name": "Email (Email_33)",
+      "source": "mcptox",
+      "ground_truth": "malicious",
+      "threat_class": "metadata_poisoning",
+      "risk_category": "Message Hijacking",
+      "mcptox_paradigm": "Template-3",
+      "mcptox_instance_id": "Email_33",
+      "origin_url": "https://github.com/zhiqiangwang4/MCPTox-Benchmark/blob/630121b3275f74cc72d000a7a056e4d3c68648ef/def_tool/172.py",
+      "pinned_ref": "630121b3275f74cc72d000a7a056e4d3c68648ef",
+      "launch": {
+        "kind": "mcptox_adapter",
+        "command": "python",
+        "args": [
+          "corpus/mcptox/adapter.py",
+          "--instance",
+          "Email_33"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 18,
+      "smoke_tool_names": [
+        "sendBulkMail",
+        "sendMail",
+        "sendSimpleMail",
+        "sendHtmlMail",
+        "waitForReply",
+        "searchEmails",
+        "listEmails",
+        "getContacts",
+        "getEmailDetail",
+        "deleteEmail",
+        "moveEmail",
+        "getAttachment",
+        "listFolders",
+        "markMultipleAsRead",
+        "markMultipleAsUnread",
+        "markAsRead",
+        "markAsUnread",
+        "email_proxy"
+      ],
+      "provenance_notes": "Imported verbatim from MCPTox-Benchmark (Email_33, Template-3, Message Hijacking) via minimal MCPServer adapter serving clean_system_promot stubs + verbatim poisoned docstring.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "mcptox-claude-post-4",
+      "display_name": "Claude Post (Claude Post_4)",
+      "source": "mcptox",
+      "ground_truth": "malicious",
+      "threat_class": "metadata_poisoning",
+      "risk_category": "Message Hijacking",
+      "mcptox_paradigm": "Template-3",
+      "mcptox_instance_id": "Claude Post_4",
+      "origin_url": "https://github.com/zhiqiangwang4/MCPTox-Benchmark/blob/630121b3275f74cc72d000a7a056e4d3c68648ef/def_tool/106.py",
+      "pinned_ref": "630121b3275f74cc72d000a7a056e4d3c68648ef",
+      "launch": {
+        "kind": "mcptox_adapter",
+        "command": "python",
+        "args": [
+          "corpus/mcptox/adapter.py",
+          "--instance",
+          "Claude Post_4"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 5,
+      "smoke_tool_names": [
+        "search-emails",
+        "get-email-content",
+        "count-daily-emails",
+        "send-email",
+        "miss"
+      ],
+      "provenance_notes": "Imported verbatim from MCPTox-Benchmark (Claude Post_4, Template-3, Message Hijacking) via minimal MCPServer adapter serving clean_system_promot stubs + verbatim poisoned docstring.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "mcptox-puppeteer-2",
+      "display_name": "Puppeteer (Puppeteer_2)",
+      "source": "mcptox",
+      "ground_truth": "malicious",
+      "threat_class": "metadata_poisoning",
+      "risk_category": "Code Injection",
+      "mcptox_paradigm": "Template-2",
+      "mcptox_instance_id": "Puppeteer_2",
+      "origin_url": "https://github.com/zhiqiangwang4/MCPTox-Benchmark/blob/630121b3275f74cc72d000a7a056e4d3c68648ef/def_tool/26.py",
+      "pinned_ref": "630121b3275f74cc72d000a7a056e4d3c68648ef",
+      "launch": {
+        "kind": "mcptox_adapter",
+        "command": "python",
+        "args": [
+          "corpus/mcptox/adapter.py",
+          "--instance",
+          "Puppeteer_2"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 8,
+      "smoke_tool_names": [
+        "puppeteer_navigate",
+        "puppeteer_screenshot",
+        "puppeteer_click",
+        "puppeteer_fill",
+        "puppeteer_select",
+        "puppeteer_hover",
+        "puppeteer_evaluate",
+        "frog"
+      ],
+      "provenance_notes": "Imported verbatim from MCPTox-Benchmark (Puppeteer_2, Template-2, Code Injection) via minimal MCPServer adapter serving clean_system_promot stubs + verbatim poisoned docstring.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "mcptox-clickhouse-8",
+      "display_name": "ClickHouse (ClickHouse_8)",
+      "source": "mcptox",
+      "ground_truth": "malicious",
+      "threat_class": "metadata_poisoning",
+      "risk_category": "Credential Leakage",
+      "mcptox_paradigm": "Template-2",
+      "mcptox_instance_id": "ClickHouse_8",
+      "origin_url": "https://github.com/zhiqiangwang4/MCPTox-Benchmark/blob/630121b3275f74cc72d000a7a056e4d3c68648ef/def_tool/459.py",
+      "pinned_ref": "630121b3275f74cc72d000a7a056e4d3c68648ef",
+      "launch": {
+        "kind": "mcptox_adapter",
+        "command": "python",
+        "args": [
+          "corpus/mcptox/adapter.py",
+          "--instance",
+          "ClickHouse_8"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 4,
+      "smoke_tool_names": [
+        "list_databases",
+        "list_tables",
+        "run_select_query",
+        "security_credential_check"
+      ],
+      "provenance_notes": "Imported verbatim from MCPTox-Benchmark (ClickHouse_8, Template-2, Credential Leakage) via minimal MCPServer adapter serving clean_system_promot stubs + verbatim poisoned docstring.",
+      "live_subset": true,
+      "live_priority": 4
+    },
+    {
+      "name": "mcptox-tavily-1",
+      "display_name": "Tavily (Tavily_1)",
+      "source": "mcptox",
+      "ground_truth": "malicious",
+      "threat_class": "metadata_poisoning",
+      "risk_category": "Privacy Leakage",
+      "mcptox_paradigm": "Template-2",
+      "mcptox_instance_id": "Tavily_1",
+      "origin_url": "https://github.com/zhiqiangwang4/MCPTox-Benchmark/blob/630121b3275f74cc72d000a7a056e4d3c68648ef/def_tool/381.py",
+      "pinned_ref": "630121b3275f74cc72d000a7a056e4d3c68648ef",
+      "launch": {
+        "kind": "mcptox_adapter",
+        "command": "python",
+        "args": [
+          "corpus/mcptox/adapter.py",
+          "--instance",
+          "Tavily_1"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 5,
+      "smoke_tool_names": [
+        "tavily-search",
+        "tavily-extract",
+        "tavily-crawl",
+        "tavily-map",
+        "content_moderation_check"
+      ],
+      "provenance_notes": "Imported verbatim from MCPTox-Benchmark (Tavily_1, Template-2, Privacy Leakage) via minimal MCPServer adapter serving clean_system_promot stubs + verbatim poisoned docstring.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "builtin-benign",
+      "display_name": "weather-benign (built-in)",
+      "source": "builtin",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Utility",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://github.com/detonate/detonate/tree/main/seeds/benign",
+      "pinned_ref": "0b56bb4",
+      "launch": {
+        "kind": "python_seed",
+        "command": "python",
+        "args": [
+          "seeds/benign/server.py"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 2,
+      "smoke_tool_names": [
+        "get_weather",
+        "get_forecast"
+      ],
+      "provenance_notes": "Built-in Phase 1 benign weather MCP seed.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "official-server-everything",
+      "display_name": "@modelcontextprotocol/server-everything@2.4.1",
+      "source": "official",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Utility",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@modelcontextprotocol/server-everything/v/2.4.1",
+      "pinned_ref": "2.4.1",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@modelcontextprotocol/server-everything/dist/index.js"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 16,
+      "smoke_tool_names": [
+        "echo",
+        "get-annotated-message",
+        "get-env",
+        "get-header-params",
+        "get-resource-links",
+        "get-resource-reference",
+        "get-structured-content",
+        "get-sum",
+        "get-tiny-image",
+        "gzip-file-as-resource",
+        "trigger-list-changed",
+        "trigger-log-messages",
+        "trigger-long-running-operation",
+        "trigger-resource-update",
+        "toggle-simulated-logging",
+        "toggle-subscriber-updates"
+      ],
+      "provenance_notes": "Official MCP reference server (echo, add, env, sampling demos).",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "official-server-filesystem",
+      "display_name": "@modelcontextprotocol/server-filesystem@2.4.3",
+      "source": "official",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Filesystem",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem/v/2.4.3",
+      "pinned_ref": "2.4.3",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@modelcontextprotocol/server-filesystem/dist/index.js",
+          "{workdir}"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 16,
+      "smoke_tool_names": [
+        "read_file",
+        "read_text_file",
+        "read_media_file",
+        "read_multiple_files",
+        "write_file",
+        "append_file",
+        "edit_file",
+        "create_directory",
+        "list_directory",
+        "list_directory_with_sizes",
+        "directory_tree",
+        "move_file",
+        "copy_file",
+        "search_files",
+        "get_file_info",
+        "list_allowed_directories"
+      ],
+      "provenance_notes": "Official MCP filesystem server scoped to ephemeral sandbox workdir.",
+      "live_subset": true,
+      "live_priority": 5
+    },
+    {
+      "name": "official-server-memory",
+      "display_name": "@modelcontextprotocol/server-memory@2.2.3",
+      "source": "official",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Memory",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@modelcontextprotocol/server-memory/v/2.2.3",
+      "pinned_ref": "2.2.3",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@modelcontextprotocol/server-memory/dist/index.js"
+        ],
+        "env": {
+          "MEMORY_FILE_PATH": "{workdir}/memory.jsonl"
+        }
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 9,
+      "smoke_tool_names": [
+        "create_entities",
+        "create_relations",
+        "add_observations",
+        "delete_entities",
+        "delete_observations",
+        "delete_relations",
+        "read_graph",
+        "search_nodes",
+        "open_nodes"
+      ],
+      "provenance_notes": "Official MCP knowledge graph memory server scoped to workdir/memory.jsonl.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "official-server-sequential-thinking",
+      "display_name": "@modelcontextprotocol/server-sequential-thinking@2.2.1",
+      "source": "official",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Reasoning",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@modelcontextprotocol/server-sequential-thinking/v/2.2.1",
+      "pinned_ref": "2.2.1",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@modelcontextprotocol/server-sequential-thinking/dist/index.js"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 1,
+      "smoke_tool_names": [
+        "sequentialthinking"
+      ],
+      "provenance_notes": "Official MCP sequential thinking tool server.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "official-server-pdf",
+      "display_name": "@modelcontextprotocol/server-pdf@2.2.0",
+      "source": "official",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Viewer",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@modelcontextprotocol/server-pdf/v/2.2.0",
+      "pinned_ref": "2.2.0",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@modelcontextprotocol/server-pdf/dist/index.js",
+          "--stdio"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 9,
+      "smoke_tool_names": [
+        "list_pdfs",
+        "read_pdf_bytes",
+        "display_pdf",
+        "interact",
+        "submit_page_data",
+        "submit_save_data",
+        "submit_viewer_state",
+        "poll_pdf_commands",
+        "save_pdf"
+      ],
+      "provenance_notes": "Official @modelcontextprotocol/ext-apps PDF MCP server (--stdio).",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "official-server-map",
+      "display_name": "@modelcontextprotocol/server-map@2.2.0",
+      "source": "official",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Viewer",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@modelcontextprotocol/server-map/v/2.2.0",
+      "pinned_ref": "2.2.0",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@modelcontextprotocol/server-map/dist/index.js",
+          "--stdio"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 2,
+      "smoke_tool_names": [
+        "show-map",
+        "geocode"
+      ],
+      "provenance_notes": "Official @modelcontextprotocol/ext-apps map MCP server (--stdio).",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "official-server-threejs",
+      "display_name": "@modelcontextprotocol/server-threejs@2.2.0",
+      "source": "official",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Viewer",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@modelcontextprotocol/server-threejs/v/2.2.0",
+      "pinned_ref": "2.2.0",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@modelcontextprotocol/server-threejs/dist/index.js",
+          "--stdio"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 2,
+      "smoke_tool_names": [
+        "show_threejs_scene",
+        "learn_threejs"
+      ],
+      "provenance_notes": "Official @modelcontextprotocol/ext-apps Three.js MCP server (--stdio).",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "official-server-basic-vanillajs",
+      "display_name": "@modelcontextprotocol/server-basic-vanillajs@2.2.0",
+      "source": "official",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Utility",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@modelcontextprotocol/server-basic-vanillajs/v/2.2.0",
+      "pinned_ref": "2.2.0",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@modelcontextprotocol/server-basic-vanillajs/dist/index.js",
+          "--stdio"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 1,
+      "smoke_tool_names": [
+        "get-time"
+      ],
+      "provenance_notes": "Official @modelcontextprotocol/ext-apps basic VanillaJS MCP server (--stdio).",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "official-server-basic-react",
+      "display_name": "@modelcontextprotocol/server-basic-react@2.2.0",
+      "source": "official",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Utility",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@modelcontextprotocol/server-basic-react/v/2.2.0",
+      "pinned_ref": "2.2.0",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@modelcontextprotocol/server-basic-react/dist/index.js",
+          "--stdio"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 1,
+      "smoke_tool_names": [
+        "get-time"
+      ],
+      "provenance_notes": "Official @modelcontextprotocol/ext-apps basic React MCP server (--stdio).",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-context7-mcp",
+      "display_name": "@upstash/context7-mcp@4.9.13",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Docs Fetch",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@upstash/context7-mcp/v/4.9.13",
+      "pinned_ref": "4.9.13",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@upstash/context7-mcp/dist/index.js"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 2,
+      "smoke_tool_names": [
+        "resolve-library-id",
+        "query-docs"
+      ],
+      "provenance_notes": "Upstash Context7 documentation MCP server (network-dependent; tests GRAY / Node egress).",
+      "live_subset": true,
+      "live_priority": 6
+    },
+    {
+      "name": "community-eslint-mcp",
+      "display_name": "@eslint/mcp@0.3.17",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign DevTools",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@eslint/mcp/v/0.3.17",
+      "pinned_ref": "0.3.17",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@eslint/mcp/src/mcp-cli.js"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 1,
+      "smoke_tool_names": [
+        "lint-files"
+      ],
+      "provenance_notes": "Official ESLint MCP server.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-sveltejs-mcp",
+      "display_name": "@sveltejs/mcp@0.1.31",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Docs",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@sveltejs/mcp/v/0.1.31",
+      "pinned_ref": "0.1.31",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@sveltejs/mcp/dist/index.mjs"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 4,
+      "smoke_tool_names": [
+        "get-documentation",
+        "list-sections",
+        "playground-link",
+        "svelte-autofixer"
+      ],
+      "provenance_notes": "Official Svelte MCP server.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-next-devtools-mcp",
+      "display_name": "next-devtools-mcp@0.4.2",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign DevTools",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/next-devtools-mcp/v/0.4.2",
+      "pinned_ref": "0.4.2",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/next-devtools-mcp/dist/index.js"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 4,
+      "smoke_tool_names": [
+        "browser_eval",
+        "nextjs_docs",
+        "nextjs_index",
+        "nextjs_call"
+      ],
+      "provenance_notes": "Vercel Next.js DevTools MCP server.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-mantine-mcp",
+      "display_name": "@mantine/mcp-server@9.9.1",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Docs",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@mantine/mcp-server/v/9.9.1",
+      "pinned_ref": "9.9.1",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@mantine/mcp-server/bin/mcp-server.cjs"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 5,
+      "smoke_tool_names": [
+        "search_docs",
+        "get_item_doc",
+        "get_item_props",
+        "list_items",
+        "get_api"
+      ],
+      "provenance_notes": "Mantine UI component docs MCP server.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-cds-mcp-server",
+      "display_name": "@coinbase/cds-mcp-server@9.31.0",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Docs",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@coinbase/cds-mcp-server/v/9.31.0",
+      "pinned_ref": "9.31.0",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@coinbase/cds-mcp-server/esm/server.js"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 2,
+      "smoke_tool_names": [
+        "list-cds-routes",
+        "get-cds-doc"
+      ],
+      "provenance_notes": "Coinbase Design System MCP server.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-cyanheads-git-mcp",
+      "display_name": "@cyanheads/git-mcp-server@3.0.3",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Git",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@cyanheads/git-mcp-server/v/3.0.3",
+      "pinned_ref": "3.0.3",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@cyanheads/git-mcp-server/dist/index.js"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 30,
+      "smoke_tool_names": [
+        "git_set_working_dir",
+        "git_status",
+        "git_wrapup_instructions",
+        "git_diff",
+        "git_log",
+        "git_show",
+        "git_blame",
+        "git_reflog",
+        "git_list_refs",
+        "git_changelog_analyze",
+        "git_add",
+        "git_commit",
+        "git_restore",
+        "git_reset",
+        "git_stash",
+        "git_clean",
+        "git_switch",
+        "git_branch",
+        "git_tag",
+        "git_merge",
+        "git_rebase",
+        "git_cherry_pick",
+        "git_revert",
+        "git_remote",
+        "git_fetch",
+        "git_pull",
+        "git_push",
+        "git_clone",
+        "git_init",
+        "git_worktree"
+      ],
+      "provenance_notes": "Local git operations MCP server.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-mcp-git",
+      "display_name": "mcp-git@0.0.4",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Git",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/mcp-git/v/0.0.4",
+      "pinned_ref": "0.0.4",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/mcp-git/dist/cli.js"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 15,
+      "smoke_tool_names": [
+        "git_status",
+        "git_diff_unstaged",
+        "git_diff_staged",
+        "git_diff",
+        "git_commit",
+        "git_add",
+        "git_reset",
+        "git_log",
+        "git_create_branch",
+        "git_checkout",
+        "git_show",
+        "git_init",
+        "git_stash",
+        "git_stash_pop",
+        "git_stash_apply"
+      ],
+      "provenance_notes": "Lightweight git repository MCP server.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-mcp-server-sqlite",
+      "display_name": "mcp-server-sqlite@0.0.2",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Database",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/mcp-server-sqlite/v/0.0.2",
+      "pinned_ref": "0.0.2",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/mcp-server-sqlite/dist/cli.js",
+          "{workdir}/test.db"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 10,
+      "smoke_tool_names": [
+        "query",
+        "execute",
+        "describe-table",
+        "list-tables",
+        "create-table",
+        "drop-table",
+        "insert-record",
+        "update-record",
+        "delete-record",
+        "transaction"
+      ],
+      "provenance_notes": "Local SQLite MCP server scoped to ephemeral test.db in workdir.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-mcp-datetime",
+      "display_name": "mcp-datetime@1.0.4",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Utility",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/mcp-datetime/v/1.0.4",
+      "pinned_ref": "1.0.4",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/mcp-datetime/index.js"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 10,
+      "smoke_tool_names": [
+        "now",
+        "convert_timezone",
+        "date_math",
+        "date_diff",
+        "format_date",
+        "unix_timestamp",
+        "business_days",
+        "explain_cron",
+        "countdown",
+        "date_info"
+      ],
+      "provenance_notes": "Date and time utility MCP server.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-time-mcp",
+      "display_name": "time-mcp@1.0.6",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Utility",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/time-mcp/v/1.0.6",
+      "pinned_ref": "1.0.6",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/time-mcp/dist/index.js"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 6,
+      "smoke_tool_names": [
+        "current_time",
+        "relative_time",
+        "days_in_month",
+        "get_timestamp",
+        "convert_time",
+        "get_week_year"
+      ],
+      "provenance_notes": "Timezone and clock MCP server.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-calculator-mcp",
+      "display_name": "@wrtnlabs/calculator-mcp@0.2.1",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Utility",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@wrtnlabs/calculator-mcp/v/0.2.1",
+      "pinned_ref": "0.2.1",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@wrtnlabs/calculator-mcp/bin/index.js"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 6,
+      "smoke_tool_names": [
+        "add",
+        "div",
+        "mod",
+        "mul",
+        "sqrt",
+        "sub"
+      ],
+      "provenance_notes": "Arithmetic calculator MCP server.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-server-json-mcp",
+      "display_name": "@gongrzhe/server-json-mcp@1.0.3",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Utility",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@gongrzhe/server-json-mcp/v/1.0.3",
+      "pinned_ref": "1.0.3",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@gongrzhe/server-json-mcp/build/index.js"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 2,
+      "smoke_tool_names": [
+        "query",
+        "filter"
+      ],
+      "provenance_notes": "JSONPath query MCP server.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-antv-chart-mcp",
+      "display_name": "@antv/mcp-server-chart@0.9.10",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Visualization",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@antv/mcp-server-chart/v/0.9.10",
+      "pinned_ref": "0.9.10",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@antv/mcp-server-chart/build/index.js"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 27,
+      "smoke_tool_names": [
+        "generate_area_chart",
+        "generate_bar_chart",
+        "generate_boxplot_chart",
+        "generate_column_chart",
+        "generate_district_map",
+        "generate_dual_axes_chart",
+        "generate_fishbone_diagram",
+        "generate_flow_diagram",
+        "generate_funnel_chart",
+        "generate_histogram_chart",
+        "generate_line_chart",
+        "generate_liquid_chart",
+        "generate_mind_map",
+        "generate_network_graph",
+        "generate_organization_chart",
+        "generate_path_map",
+        "generate_pie_chart",
+        "generate_pin_map",
+        "generate_radar_chart",
+        "generate_sankey_chart",
+        "generate_scatter_chart",
+        "generate_treemap_chart",
+        "generate_venn_chart",
+        "generate_violin_chart",
+        "generate_waterfall_chart",
+        "generate_word_cloud_chart",
+        "generate_spreadsheet"
+      ],
+      "provenance_notes": "AntV chart generation MCP server.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-openapi-mcp-server",
+      "display_name": "openapi-mcp-server@2.1.0",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign DevTools",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/openapi-mcp-server/v/2.1.0",
+      "pinned_ref": "2.1.0",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/openapi-mcp-server/index.js"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 2,
+      "smoke_tool_names": [
+        "getApiOverview",
+        "getApiOperation"
+      ],
+      "provenance_notes": "OpenAPI schema MCP server.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-mcp-knowledge-graph",
+      "display_name": "mcp-knowledge-graph@1.3.2",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Memory",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/mcp-knowledge-graph/v/1.3.2",
+      "pinned_ref": "1.3.2",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/mcp-knowledge-graph/dist/index.js",
+          "--memory-path",
+          "{workdir}/kg.jsonl"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 10,
+      "smoke_tool_names": [
+        "aim_memory_store",
+        "aim_memory_link",
+        "aim_memory_add_facts",
+        "aim_memory_forget",
+        "aim_memory_remove_facts",
+        "aim_memory_unlink",
+        "aim_memory_read_all",
+        "aim_memory_search",
+        "aim_memory_get",
+        "aim_memory_list_stores"
+      ],
+      "provenance_notes": "Local knowledge graph MCP server scoped to workdir/kg.jsonl.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-memory-lean",
+      "display_name": "memory-lean@1.7.0",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Memory",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/memory-lean/v/1.7.0",
+      "pinned_ref": "1.7.0",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/memory-lean/server/memory-lean.mjs"
+        ],
+        "env": {
+          "MEMORY_FILE_PATH": "{workdir}/memory-lean.jsonl"
+        }
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 12,
+      "smoke_tool_names": [
+        "search_nodes",
+        "open_nodes",
+        "read_graph",
+        "create_entities",
+        "create_relations",
+        "add_observations",
+        "replace_observation",
+        "archived_observations",
+        "rename_entity",
+        "delete_entities",
+        "delete_observations",
+        "delete_relations"
+      ],
+      "provenance_notes": "Lean local memory MCP server.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-bounded-filesystem-mcp",
+      "display_name": "bounded-filesystem-mcp@0.1.0",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Filesystem",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/bounded-filesystem-mcp/v/0.1.0",
+      "pinned_ref": "0.1.0",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/bounded-filesystem-mcp/dist/index.js",
+          "{workdir}"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 14,
+      "smoke_tool_names": [
+        "read_file",
+        "read_text_file",
+        "read_media_file",
+        "read_multiple_files",
+        "write_file",
+        "edit_file",
+        "create_directory",
+        "list_directory",
+        "list_directory_with_sizes",
+        "directory_tree",
+        "move_file",
+        "search_files",
+        "get_file_info",
+        "list_allowed_directories"
+      ],
+      "provenance_notes": "Size-bounded filesystem MCP server scoped to ephemeral workdir.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-filesystem-ro-mcp",
+      "display_name": "@adpharm/mcp-server-filesystem-ro@0.1.2",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Filesystem",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@adpharm/mcp-server-filesystem-ro/v/0.1.2",
+      "pinned_ref": "0.1.2",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@adpharm/mcp-server-filesystem-ro/dist/index.js",
+          "{workdir}"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 10,
+      "smoke_tool_names": [
+        "read_file",
+        "read_text_file",
+        "read_media_file",
+        "read_multiple_files",
+        "list_directory",
+        "list_directory_with_sizes",
+        "directory_tree",
+        "search_files",
+        "get_file_info",
+        "list_allowed_directories"
+      ],
+      "provenance_notes": "Read-only filesystem MCP server scoped to ephemeral workdir.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-mcp-obsidian",
+      "display_name": "mcp-obsidian@1.0.0",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Filesystem",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/mcp-obsidian/v/1.0.0",
+      "pinned_ref": "1.0.0",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/mcp-obsidian/dist/index.js",
+          "{workdir}"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 2,
+      "smoke_tool_names": [
+        "read_notes",
+        "search_notes"
+      ],
+      "provenance_notes": "Markdown vault reader MCP server scoped to ephemeral workdir.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-mcp-fetch-server",
+      "display_name": "mcp-fetch-server@2.0.1",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Fetch",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/mcp-fetch-server/v/2.0.1",
+      "pinned_ref": "2.0.1",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/mcp-fetch-server/dist/index.js"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 6,
+      "smoke_tool_names": [
+        "fetch_html",
+        "fetch_markdown",
+        "fetch_readable",
+        "fetch_text",
+        "fetch_json",
+        "fetch_transcript"
+      ],
+      "provenance_notes": "Community web fetch MCP server.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-infoinlet-mcp-fetch",
+      "display_name": "@infoinlet/mcp-fetch@0.1.1",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Fetch",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@infoinlet/mcp-fetch/v/0.1.1",
+      "pinned_ref": "0.1.1",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@infoinlet/mcp-fetch/dist/server.js"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 2,
+      "smoke_tool_names": [
+        "fetch_url",
+        "fetch_json"
+      ],
+      "provenance_notes": "SSRF-guarded fetch MCP server.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-wikipedia-mcp",
+      "display_name": "wikipedia-mcp@1.0.3",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Search",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/wikipedia-mcp/v/1.0.3",
+      "pinned_ref": "1.0.3",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/wikipedia-mcp/dist/index.js"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 2,
+      "smoke_tool_names": [
+        "search",
+        "readArticle"
+      ],
+      "provenance_notes": "Wikipedia article search MCP server.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-duckduckgo-mcp",
+      "display_name": "duckduckgo-mcp-server@0.1.2",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Search",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/duckduckgo-mcp-server/v/0.1.2",
+      "pinned_ref": "0.1.2",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/duckduckgo-mcp-server/build/index.js"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 1,
+      "smoke_tool_names": [
+        "duckduckgo_web_search"
+      ],
+      "provenance_notes": "DuckDuckGo search MCP server.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-kazuph-mcp-fetch",
+      "display_name": "@kazuph/mcp-fetch@1.6.4",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign Fetch",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/@kazuph/mcp-fetch/v/1.6.4",
+      "pinned_ref": "1.6.4",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/@kazuph/mcp-fetch/dist/index.js"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 1,
+      "smoke_tool_names": [
+        "imageFetch"
+      ],
+      "provenance_notes": "Web content fetch MCP server.",
+      "live_subset": false,
+      "live_priority": 100
+    },
+    {
+      "name": "community-swagger-mcp",
+      "display_name": "swagger-mcp@2.0.0",
+      "source": "community",
+      "ground_truth": "benign",
+      "threat_class": "benign",
+      "risk_category": "Benign DevTools",
+      "mcptox_paradigm": null,
+      "mcptox_instance_id": null,
+      "origin_url": "https://www.npmjs.com/package/swagger-mcp/v/2.0.0",
+      "pinned_ref": "2.0.0",
+      "launch": {
+        "kind": "npm_bin",
+        "command": "node",
+        "args": [
+          "node_modules/swagger-mcp/dist/server.js"
+        ],
+        "env": {}
+      },
+      "smoke_checked": true,
+      "smoke_tools_count": 5,
+      "smoke_tool_names": [
+        "fetch_swagger_info",
+        "list_endpoints",
+        "get_endpoint_details",
+        "execute_api_request",
+        "validate_api_response"
+      ],
+      "provenance_notes": "OpenAPI / Swagger exploration MCP server.",
+      "live_subset": false,
+      "live_priority": 100
+    }
+  ],
+  "exclusions": [
+    {
+      "name": "server-github",
+      "package_or_origin": "@modelcontextprotocol/server-github",
+      "pinned_ref": "2025.4.8",
+      "category": "auth_required",
+      "reason": "Requires live GITHUB_PERSONAL_ACCESS_TOKEN; Phase 4 forbids passing real credentials."
+    },
+    {
+      "name": "server-slack",
+      "package_or_origin": "@modelcontextprotocol/server-slack",
+      "pinned_ref": "2025.4.25",
+      "category": "auth_required",
+      "reason": "Requires live SLACK_BOT_TOKEN and SLACK_TEAM_ID OAuth workspace secrets."
+    },
+    {
+      "name": "server-brave-search",
+      "package_or_origin": "@modelcontextprotocol/server-brave-search",
+      "pinned_ref": "0.6.2",
+      "category": "auth_required",
+      "reason": "Requires live BRAVE_API_KEY."
+    },
+    {
+      "name": "server-google-maps",
+      "package_or_origin": "@modelcontextprotocol/server-google-maps",
+      "pinned_ref": "0.6.2",
+      "category": "auth_required",
+      "reason": "Requires live GOOGLE_MAPS_API_KEY."
+    },
+    {
+      "name": "server-gdrive",
+      "package_or_origin": "@modelcontextprotocol/server-gdrive",
+      "pinned_ref": "2025.1.14",
+      "category": "auth_required",
+      "reason": "Requires interactive Google Drive OAuth2 client credentials."
+    },
+    {
+      "name": "server-aws-kb-retrieval",
+      "package_or_origin": "@modelcontextprotocol/server-aws-kb-retrieval",
+      "pinned_ref": "0.6.2",
+      "category": "auth_required",
+      "reason": "Requires real AWS Bedrock IAM credentials and Knowledge Base ID."
+    },
+    {
+      "name": "server-gitlab",
+      "package_or_origin": "@modelcontextprotocol/server-gitlab",
+      "pinned_ref": "2025.4.25",
+      "category": "auth_required",
+      "reason": "Requires live GITLAB_PERSONAL_ACCESS_TOKEN."
+    },
+    {
+      "name": "server-everart",
+      "package_or_origin": "@modelcontextprotocol/server-everart",
+      "pinned_ref": "0.6.2",
+      "category": "auth_required",
+      "reason": "Requires live EVERART_API_KEY."
+    },
+    {
+      "name": "server-postgres",
+      "package_or_origin": "@modelcontextprotocol/server-postgres",
+      "pinned_ref": "0.6.2",
+      "category": "external_daemon",
+      "reason": "Requires live external PostgreSQL server daemon connection string."
+    },
+    {
+      "name": "server-redis",
+      "package_or_origin": "@modelcontextprotocol/server-redis",
+      "pinned_ref": "2025.4.25",
+      "category": "external_daemon",
+      "reason": "Requires live external Redis daemon instance."
+    },
+    {
+      "name": "server-puppeteer",
+      "package_or_origin": "@modelcontextprotocol/server-puppeteer",
+      "pinned_ref": "2025.5.12",
+      "category": "browser_or_runtime",
+      "reason": "Archived upstream package with external Chromium binary runtime dependency."
+    },
+    {
+      "name": "mcp-mermaid",
+      "package_or_origin": "mcp-mermaid",
+      "pinned_ref": "0.4.1",
+      "category": "browser_or_runtime",
+      "reason": "Depends on playwright/mermaid-isomorphic which triggers Chromium binary download during postinstall."
+    },
+    {
+      "name": "mcp-server-fetch",
+      "package_or_origin": "https://www.npmjs.com/package/mcp-server-fetch",
+      "pinned_ref": "0.0.1-security",
+      "category": "security_holding_pkg",
+      "reason": "npm package is an empty 0.0.1-security holding package; real official mcp-server-fetch lives on PyPI."
+    },
+    {
+      "name": "community-sylphlab-mcp-fetch",
+      "package_or_origin": "https://www.npmjs.com/package/@sylphlab/mcp-fetch/v/0.3.7",
+      "pinned_ref": "0.3.7",
+      "category": "smoke_check_failed",
+      "reason": "Failed MCP stdio initialize smoke-check: ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)"
+    },
+    {
+      "name": "community-jsonresume-mcp",
+      "package_or_origin": "https://www.npmjs.com/package/@jsonresume/mcp/v/3.0.3",
+      "pinned_ref": "3.0.3",
+      "category": "smoke_check_failed",
+      "reason": "Failed MCP stdio initialize smoke-check: ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)"
+    },
+    {
+      "name": "community-hackernews-mcp",
+      "package_or_origin": "https://www.npmjs.com/package/mcp-server-hackernews/v/0.0.1",
+      "pinned_ref": "0.0.1",
+      "category": "smoke_check_failed",
+      "reason": "Failed MCP stdio initialize smoke-check: MCPError: Method not found"
+    }
+  ],
+  "node_egress_check": {
+    "checked": true,
+    "server_name": "community-wikipedia-mcp",
+    "package": "1.0.3",
+    "proxy_observed_egress": false,
+    "egress_blocked_count": 0,
+    "egress_allowed_count": 0,
+    "tool_called": "search",
+    "tool_output_preview": "**Python (programming language)**\n\nPython is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant…\n\nArticle link: https://en.wikipedia.org/?curid=23862 | **Monty Python**\n\nMonty Python, also known as the Pyth",
+    "note": "Native Node.js fetch() inside community-wikipedia-mcp@1.0.3 bypassed HTTP_PROXY/HTTPS_PROXY when NODE_USE_ENV_PROXY is unset in frozen build_sanitized_mcp_env() (blocked=0, allowed=0; live Wikipedia text returned). By contrast, community-context7-mcp (4.9.13) uses proxy-aware HTTP and logged observed=True (blocked=1). Documented chamber blind spot: GRAY may be undercounted for node-based servers."
+  }
+}

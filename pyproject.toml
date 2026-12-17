@@ -1,0 +1,30 @@
+[project]
+name = "detonate"
+version = "0.1.0"
+description = "Pre-install security detonation sandbox for MCP servers"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "detonate-backend",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+]
+
+[tool.uv.workspace]
+members = ["backend"]
+
+[tool.uv.sources]
+detonate-backend = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.uv]
+package = false

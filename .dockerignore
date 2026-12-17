@@ -1,0 +1,28 @@
+# Secrets & local state
+.env
+.env.*
+*.env
+!.env.example
+*.log
+
+# Dev DBs (curated release DB explicitly allowed)
+*.db
+!backend/detonate_release.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# VCS & Python caches
+.git/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Build caches & heavy vendor dirs
+node_modules/
+dist/
